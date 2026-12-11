@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Student Dashboard (matching Student DashBoard.jpg reference) -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="equiply.controller.StudentDashboardController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+    <VBox spacing="16" styleClass="mobile-page">
+
+        <!-- Avatar & Greeting -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label fx:id="avatarLabel" text="ST" styleClass="avatar-md"/>
+            <VBox spacing="1">
+                <Label fx:id="welcomeLabel" text="Hello, Student" styleClass="title-label"/>
+                <Label text="Student" styleClass="subtitle-label"/>
+            </VBox>
+        </HBox>
+
+        <!-- 2x2 Signature Action Tiles (Coral, Cyan, Amber, Soft Gray) -->
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox styleClass="tile-card, tile-coral" spacing="4" onMouseClicked="#handleBrowse"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label fx:id="availableCountValue" text="0" styleClass="tile-value-light"/>
+                <Label text="Browse" styleClass="tile-title-light"/>
+                <Label text="Available gear" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-cyan" spacing="4" onMouseClicked="#handleMyReservations"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label fx:id="reservationsCountValue" text="0" styleClass="tile-value-light"/>
+                <Label text="My Reservations" styleClass="tile-title-light"/>
+                <Label fx:id="reservationsBreakdownSub" text="0 pending" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-amber" spacing="4" onMouseClicked="#handleBorrowed"
+                  GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label fx:id="borrowedCountValue" text="0" styleClass="tile-value-light"/>
+                <Label text="Currently Borrowed" styleClass="tile-title-light"/>
+                <Label fx:id="overdueSub" text="0 overdue" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-gray" spacing="4" onMouseClicked="#handleNotifications"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="unreadNotifValue" text="0" styleClass="tile-value-dark"/>
+                <Label text="Notifications" styleClass="tile-title-dark"/>
+                <Label text="Status &amp; alerts" styleClass="tile-sub-dark"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Primary Mobile CTA Row -->
+        <HBox spacing="10">
+            <Button text="+ New Reservation" styleClass="primary-button" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                    onAction="#handleMakeReservation"/>
+            <Button text="Report Issue" styleClass="secondary-button" onAction="#handleReportDamage"/>
+        </HBox>
+
+        <!-- Active Loans & Return Deadlines -->
+        <VBox spacing="8">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Active Loans &amp; Deadlines" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="View All" styleClass="secondary-button, btn-compact" onAction="#handleBorrowed"/>
+            </HBox>
+            <VBox fx:id="loansFeedBox" spacing="8"/>
+        </VBox>
+
+        <!-- Recent Reservations -->
+        <VBox spacing="8">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Recent Reservations" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="View All" styleClass="secondary-button, btn-compact" onAction="#handleMyReservations"/>
+            </HBox>
+            <VBox fx:id="reservationsFeedBox" spacing="8"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

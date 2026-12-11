@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Report Issue Screen (matching Students Dashbaord - Reports.jpg reference) -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="equiply.controller.MaintenanceReportController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+    <VBox spacing="14" styleClass="mobile-page">
+
+        <VBox styleClass="mobile-card" spacing="12">
+            <VBox spacing="2">
+                <Label text="Report Issue" styleClass="title-label"/>
+                <Label text="Marks equipment Under Maintenance and alerts the maintenance team."
+                       styleClass="helper-label" wrapText="true"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <HBox spacing="3"><Label text="Equipment" styleClass="field-label"/><Label text="*" styleClass="required-star"/></HBox>
+                <ComboBox fx:id="equipmentCombo" maxWidth="Infinity" promptText="Select Equipment"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Specific Unit Asset (Optional)" styleClass="field-label"/>
+                <ComboBox fx:id="unitAssetCombo" maxWidth="Infinity" promptText="Entire Catalog Record or Specific Unit (e.g. EQ004-03)"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <HBox spacing="3"><Label text="Issue Category / Summary" styleClass="field-label"/><Label text="*" styleClass="required-star"/></HBox>
+                <TextField fx:id="issueField" promptText="e.g. Won't turn on, Loose port, Cracked lens"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Description" styleClass="field-label"/>
+                <TextArea fx:id="descriptionArea" prefRowCount="4" wrapText="true"
+                          promptText="Describe the issue..."/>
+            </VBox>
+
+            <Label fx:id="messageLabel" styleClass="error-label" wrapText="true"/>
+
+            <Button text="SUBMIT REPORT" styleClass="primary-button, pill-button" maxWidth="Infinity"
+                    onAction="#handleSubmit"/>
+            <Button text="Cancel" styleClass="secondary-button" maxWidth="Infinity"
+                    onAction="#handleBack"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

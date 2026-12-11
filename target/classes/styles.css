@@ -1,0 +1,616 @@
+/* ==========================================================================
+   EQUIPLY — Mobile-First Campus Equipment Application
+   Design System based on EQUIPLY Mobile GUI Reference
+   Palette:
+     Brand Coral:      #FF6B5B
+     Brand Cyan:       #00BDD6
+     Brand Amber:      #F9C432
+     Primary Navy:     #132B55
+     Bottom Nav Dark:  #0B1A33
+     Canvas:           #F5F7FA
+     Card Surface:     #FFFFFF
+     Border Subtle:    #E2E8F0
+     Input Slate:      #DDE5EC
+     Text Primary:     #0F172A
+     Text Secondary:   #475569
+     Text Muted:       #64748B
+   ========================================================================== */
+
+.root {
+    -fx-background-color: #F5F7FA;
+    -fx-font-family: "Segoe UI", "Inter", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0F172A;
+}
+
+/* ---------- Mobile App Shell ---------- */
+.mobile-shell {
+    -fx-background-color: #F5F7FA;
+}
+
+.mobile-top-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 12 16 12 16;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.mobile-back-btn {
+    -fx-background-color: #132B55;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.mobile-back-btn:hover {
+    -fx-background-color: #1D3E78;
+}
+
+.mobile-header-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.mobile-header-sub {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748B;
+}
+
+.mobile-notif-btn {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #132B55;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 11 6 11;
+    -fx-background-radius: 18;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 18;
+    -fx-cursor: hand;
+}
+
+.mobile-notif-btn:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.mobile-notif-btn-unread {
+    -fx-background-color: #FFF1F0;
+    -fx-text-fill: #D93829;
+    -fx-border-color: #FFCCC7;
+}
+
+/* Dark Navy Bottom Navigation Bar (matching GUI_REFERENCE.zip) */
+.bottom-nav {
+    -fx-background-color: #0B1A33;
+    -fx-padding: 6 6 8 6;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1 0 0 0;
+}
+
+.bottom-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 4 7 4;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-max-width: Infinity;
+    -fx-alignment: CENTER;
+}
+
+.bottom-nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.07);
+    -fx-text-fill: #FFFFFF;
+}
+
+.bottom-nav-btn-active {
+    -fx-background-color: #16325C;
+    -fx-text-fill: #00BDD6;
+}
+
+/* ---------- Scrollable Mobile Content ---------- */
+.mobile-scroll {
+    -fx-background-color: #F5F7FA;
+    -fx-background: #F5F7FA;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+.mobile-scroll > .viewport {
+    -fx-background-color: #F5F7FA;
+}
+
+.mobile-page {
+    -fx-background-color: #F5F7FA;
+    -fx-padding: 16 16 20 16;
+}
+
+/* ---------- Cards ---------- */
+.mobile-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+}
+
+.mobile-card-interactive {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.05), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.mobile-card-interactive:hover {
+    -fx-border-color: #00BDD6;
+    -fx-background-color: #FAFDFE;
+}
+
+.mobile-card-overdue {
+    -fx-background-color: #FEF2F2;
+    -fx-border-color: #FECACA;
+}
+
+.mobile-card-unread {
+    -fx-background-color: #F0F9FF;
+    -fx-border-color: #BAE6FD;
+}
+
+.mobile-card-subtle {
+    -fx-background-color: #F8FAFC;
+    -fx-background-radius: 12;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+}
+
+/* ---------- 2x2 Signature Mobile Dashboard Tiles (GUI Reference) ---------- */
+.tile-card {
+    -fx-background-radius: 16;
+    -fx-padding: 16 14 16 14;
+    -fx-min-height: 108;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.09), 10, 0, 0, 3);
+    -fx-cursor: hand;
+}
+
+.tile-coral {
+    -fx-background-color: #FF6B5B;
+}
+.tile-coral:hover { -fx-background-color: #F25A49; }
+
+.tile-cyan {
+    -fx-background-color: #00BDD6;
+}
+.tile-cyan:hover { -fx-background-color: #00A6BD; }
+
+.tile-amber {
+    -fx-background-color: #F9C432;
+}
+.tile-amber:hover { -fx-background-color: #EAB41E; }
+
+.tile-navy {
+    -fx-background-color: #132B55;
+}
+.tile-navy:hover { -fx-background-color: #1C3D75; }
+
+.tile-gray {
+    -fx-background-color: #E5E7EB;
+}
+.tile-gray:hover { -fx-background-color: #D8DCE3; }
+
+.tile-value-light {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.tile-title-light {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.tile-sub-light {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255, 255, 255, 0.88);
+}
+
+.tile-value-dark {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.tile-title-dark {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1E293B;
+}
+
+.tile-sub-dark {
+    -fx-font-size: 11px;
+    -fx-text-fill: #475569;
+}
+
+/* ---------- Avatars ---------- */
+.avatar-sm {
+    -fx-background-color: #132B55;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 50;
+    -fx-min-width: 32;
+    -fx-min-height: 32;
+    -fx-max-width: 32;
+    -fx-max-height: 32;
+}
+
+.avatar-md {
+    -fx-background-color: #132B55;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 50;
+    -fx-min-width: 52;
+    -fx-min-height: 52;
+    -fx-max-width: 52;
+    -fx-max-height: 52;
+}
+
+.avatar-lg {
+    -fx-background-color: #132B55;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 50;
+    -fx-min-width: 74;
+    -fx-min-height: 74;
+    -fx-max-width: 74;
+    -fx-max-height: 74;
+}
+
+/* ---------- Typography ---------- */
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.subtitle-label {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: #64748B;
+}
+
+.section-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #132B55;
+}
+
+.card-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0F172A;
+}
+
+.field-label {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.helper-label {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #64748B;
+}
+
+.error-label {
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.success-label {
+    -fx-text-fill: #15803D;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+.required-star {
+    -fx-text-fill: #FF6B5B;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Touch-Friendly Mobile Buttons ---------- */
+.button {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-compact {
+    -fx-padding: 6 11 6 11;
+    -fx-font-size: 11.5px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+}
+
+.primary-button {
+    -fx-background-color: #132B55;
+    -fx-text-fill: #FFFFFF;
+}
+.primary-button:hover { -fx-background-color: #1C3D75; }
+.primary-button:disabled { -fx-background-color: #94A3B8; -fx-opacity: 0.7; }
+
+.accent-button {
+    -fx-background-color: #00BDD6;
+    -fx-text-fill: #FFFFFF;
+}
+.accent-button:hover { -fx-background-color: #00A5BC; }
+
+.success-button {
+    -fx-background-color: #16A34A;
+    -fx-text-fill: #FFFFFF;
+}
+.success-button:hover { -fx-background-color: #15803D; }
+.success-button:disabled { -fx-background-color: #86EFAC; -fx-opacity: 0.65; }
+
+.danger-button {
+    -fx-background-color: #DC2626;
+    -fx-text-fill: #FFFFFF;
+}
+.danger-button:hover { -fx-background-color: #B91C1C; }
+
+.danger-outline-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #DC2626;
+    -fx-border-color: #FCA5A5;
+    -fx-border-width: 1;
+}
+.danger-outline-button:hover { -fx-background-color: #FEF2F2; }
+
+.warning-button {
+    -fx-background-color: #F59E0B;
+    -fx-text-fill: #FFFFFF;
+}
+.warning-button:hover { -fx-background-color: #D97706; }
+
+.secondary-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #334155;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1;
+}
+.secondary-button:hover { -fx-background-color: #F1F5F9; }
+
+.pill-button {
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-padding: 12 24 12 24;
+    -fx-font-size: 14px;
+}
+
+/* Deep Navy Stacked Quick-Action List (matching Admin Dashbaord - Main.jpg) */
+.quick-action-group {
+    -fx-background-color: #132B55;
+    -fx-background-radius: 14;
+    -fx-padding: 4;
+}
+
+.quick-action-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-max-width: Infinity;
+    -fx-border-color: rgba(255, 255, 255, 0.12);
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 0;
+    -fx-cursor: hand;
+}
+
+.quick-action-item:hover {
+    -fx-background-color: #1C3D75;
+}
+
+.quick-action-item-last {
+    -fx-border-width: 0;
+}
+
+/* ---------- Mobile Form Controls ---------- */
+.text-field, .password-field, .text-area, .combo-box, .date-picker, .spinner {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-text-fill: #0F172A;
+}
+
+.text-field, .password-field {
+    -fx-padding: 10 12 10 12;
+}
+
+.text-field:focused, .password-field:focused, .text-area:focused,
+.combo-box:focused, .date-picker:focused, .spinner:focused {
+    -fx-border-color: #00BDD6;
+    -fx-border-width: 1.5;
+}
+
+/* Login Slate Inputs (matching Login Page.jpg) */
+.login-input {
+    -fx-background-color: #D5E0E6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12 14 12 14;
+    -fx-font-size: 13.5px;
+    -fx-text-fill: #0F172A;
+    -fx-prompt-text-fill: #334155;
+}
+
+.login-input:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #00BDD6;
+    -fx-border-width: 1.5;
+}
+
+.login-top-accent {
+    -fx-background-color: linear-gradient(to right, #3B82B6, #569CC8);
+    -fx-min-height: 22;
+    -fx-max-height: 22;
+}
+
+.login-help-box {
+    -fx-background-color: #F1F5F9;
+    -fx-background-radius: 12;
+    -fx-padding: 12 16 12 16;
+}
+
+.date-picker .text-field, .spinner .text-field {
+    -fx-border-width: 0;
+    -fx-background-color: transparent;
+    -fx-padding: 7 8 7 8;
+}
+
+.detail-textarea {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-font-family: "Consolas", "Segoe UI", monospace;
+    -fx-font-size: 11.5px;
+}
+
+.detail-textarea .content {
+    -fx-background-color: #F8FAFC;
+}
+
+/* ---------- Status & Priority Pill Badges ---------- */
+.badge {
+    -fx-padding: 3 9 3 9;
+    -fx-background-radius: 12;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.badge-success { -fx-background-color: #DCFCE7; -fx-text-fill: #166534; }
+.badge-warning { -fx-background-color: #FEF3C7; -fx-text-fill: #92400E; }
+.badge-info    { -fx-background-color: #E0F2FE; -fx-text-fill: #075985; }
+.badge-purple  { -fx-background-color: #EDE9FE; -fx-text-fill: #5B21B6; }
+.badge-danger  { -fx-background-color: #FEE2E2; -fx-text-fill: #991B1B; }
+.badge-neutral { -fx-background-color: #F1F5F9; -fx-text-fill: #475569; }
+
+.badge-p1 { -fx-background-color: #FEE2E2; -fx-text-fill: #B91C1C; -fx-border-color: #FCA5A5; -fx-border-radius: 12; }
+.badge-p2 { -fx-background-color: #FFEDD5; -fx-text-fill: #C2410C; -fx-border-color: #FDBA74; -fx-border-radius: 12; }
+.badge-p3 { -fx-background-color: #E0F2FE; -fx-text-fill: #0369A1; -fx-border-color: #7DD3FC; -fx-border-radius: 12; }
+.badge-p4 { -fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-border-color: #CBD5E1; -fx-border-radius: 12; }
+
+/* ---------- Tabs & Banners ---------- */
+.tab-pane .tab-header-area .tab-header-background { -fx-background-color: transparent; }
+.tab-pane .tab {
+    -fx-background-color: #E2E8F0;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 8 14 8 14;
+    -fx-cursor: hand;
+}
+.tab-pane .tab .tab-label { -fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #475569; }
+.tab-pane .tab:selected { -fx-background-color: #132B55; }
+.tab-pane .tab:selected .tab-label { -fx-text-fill: #FFFFFF; }
+.tab-pane .tab:disabled { -fx-opacity: 0.45; }
+
+.qr-viewport {
+    -fx-background-color: #0B1A33;
+    -fx-background-radius: 14;
+    -fx-border-color: #00BDD6;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-alignment: CENTER;
+}
+
+.qr-preview-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 14;
+    -fx-alignment: CENTER;
+}
+
+.banner-info {
+    -fx-background-color: #EFF6FF;
+    -fx-border-color: #BFDBFE;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 10 12;
+}
+
+.banner-checkout {
+    -fx-background-color: #E0F2FE;
+    -fx-border-color: #00BDD6;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+.banner-return {
+    -fx-background-color: #FEF3C7;
+    -fx-border-color: #F59E0B;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+/* ---------- Mobile Report Table ---------- */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+.table-view .column-header-background { -fx-background-color: #F8FAFC; }
+.table-view .column-header .label { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #475569; }
+.table-row-cell { -fx-cell-size: 36px; }
+
+/* ---------- Empty State ---------- */
+.empty-state-box {
+    -fx-alignment: CENTER;
+    -fx-padding: 26 16 26 16;
+    -fx-spacing: 6;
+}
+.empty-state-title { -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #475569; }
+.empty-state-sub { -fx-font-size: 11.5px; -fx-text-fill: #94A3B8; -fx-text-alignment: center; }
+
+/* ---------- Thin Mobile Scrollbars ---------- */
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; -fx-pref-width: 6; -fx-pref-height: 6; }
+.scroll-bar .thumb { -fx-background-color: #CBD5E1; -fx-background-radius: 6; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }

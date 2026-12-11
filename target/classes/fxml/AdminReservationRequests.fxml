@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Admin Priority Reservation Queue (matching Admin Dashbaord - Queue.jpg) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="equiply.controller.AdminReservationRequestsController"
+      spacing="10" styleClass="mobile-page">
+
+    <VBox styleClass="mobile-card" spacing="10">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Process Next (PriorityQueue)" styleClass="primary-button"
+                    HBox.hgrow="ALWAYS" maxWidth="Infinity" onAction="#handleProcessNext"/>
+            <Button text="Undo" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleUndo"/>
+        </HBox>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <CheckBox fx:id="pendingOnlyCheck" text="Pending only (P1–P4 FIFO)" selected="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="queueCountLabel" text="0 pending" styleClass="badge, badge-info"/>
+        </HBox>
+    </VBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="mobile-scroll">
+        <VBox fx:id="queueCardsBox" spacing="10" style="-fx-padding: 2 2 10 2;"/>
+    </ScrollPane>
+</VBox>

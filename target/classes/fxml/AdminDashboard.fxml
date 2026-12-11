@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Admin Dashboard (matching Admin Dashbaord - Main.jpg reference) -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="equiply.controller.AdminDashboardController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+    <VBox spacing="16" styleClass="mobile-page">
+
+        <!-- Greeting -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label fx:id="avatarLabel" text="AU" styleClass="avatar-md"/>
+            <VBox spacing="1">
+                <Label fx:id="welcomeLabel" text="Hello, Admin" styleClass="title-label"/>
+                <Label text="Administrator  •  Campus Overview" styleClass="subtitle-label"/>
+            </VBox>
+        </HBox>
+
+        <!-- 2x2 Signature KPI Cards (Coral, Cyan, Amber, Soft Gray) -->
+        <GridPane hgap="12" vgap="12">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <VBox styleClass="tile-card, tile-coral" spacing="4" onMouseClicked="#handleInventory"
+                  GridPane.columnIndex="0" GridPane.rowIndex="0">
+                <Label fx:id="totalEquipmentValue" text="0" styleClass="tile-value-light"/>
+                <Label text="Total Equipment" styleClass="tile-title-light"/>
+                <Label fx:id="availableEquipmentSub" text="0 ready" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-cyan" spacing="4" onMouseClicked="#handleReservations"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <Label fx:id="pendingRequestsValue" text="0" styleClass="tile-value-light"/>
+                <Label text="Pending Requests" styleClass="tile-title-light"/>
+                <Label fx:id="reservedEquipmentSub" text="0 reserved" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-amber" spacing="4" onMouseClicked="#handleBorrowing"
+                  GridPane.columnIndex="0" GridPane.rowIndex="1">
+                <Label fx:id="borrowedValue" text="0" styleClass="tile-value-light"/>
+                <Label text="In Progress / Loans" styleClass="tile-title-light"/>
+                <Label fx:id="overdueSub" text="0 overdue" styleClass="tile-sub-light"/>
+            </VBox>
+
+            <VBox styleClass="tile-card, tile-gray" spacing="4" onMouseClicked="#handleMaintenance"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="maintenanceValue" text="0" styleClass="tile-value-dark"/>
+                <Label text="Maintenance" styleClass="tile-title-dark"/>
+                <Label fx:id="openMaintSub" text="0 open tickets" styleClass="tile-sub-dark"/>
+            </VBox>
+        </GridPane>
+
+        <!-- Deep Navy Quick Actions Stack (matching Admin Dashbaord - Main.jpg) -->
+        <VBox spacing="8">
+            <Label text="Quick Actions" styleClass="section-label"/>
+            <VBox styleClass="quick-action-group">
+                <Button text="All Reports &amp; Exports" styleClass="quick-action-item" onAction="#handleReports"/>
+                <Button text="Priority Reservation Queue" styleClass="quick-action-item" onAction="#handleReservations"/>
+                <Button text="Borrowing &amp; Returns" styleClass="quick-action-item" onAction="#handleBorrowing"/>
+                <Button text="Maintenance Requests" styleClass="quick-action-item" onAction="#handleMaintenance"/>
+                <Button text="Equipment QR Codes" styleClass="quick-action-item" onAction="#handleQrCodes"/>
+                <Button text="Manage User Accounts" styleClass="quick-action-item" onAction="#handleManageUsers"/>
+                <Button text="+ Register New Equipment" styleClass="quick-action-item, quick-action-item-last"
+                        onAction="#handleAddEquipment"/>
+            </VBox>
+        </VBox>
+
+        <!-- Live Priority Queue Preview -->
+        <VBox spacing="8">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Next in Priority Queue" styleClass="section-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="See All" styleClass="secondary-button, btn-compact" onAction="#handleReservations"/>
+            </HBox>
+            <VBox fx:id="queuePreviewBox" spacing="8"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

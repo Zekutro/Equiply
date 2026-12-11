@@ -1,0 +1,18 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>equiply</groupId><artifactId>equiply</artifactId><version>1.0</version>
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source><maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId><version>21.0.2</version></dependency>
+    <dependency><groupId>org.openjfx</groupId><artifactId>javafx-fxml</artifactId><version>21.0.2</version></dependency>
+    <dependency><groupId>com.mysql</groupId><artifactId>mysql-connector-j</artifactId><version>8.3.0</version></dependency>
+    <!-- Phase 2, camera QR scanning ONLY (equiply.scan.CameraQrScanner). Everything else, including
+         QR generation, is our own code. If you do not need the camera, delete these two lines and the
+         equiply/scan folder; the manual equipment-ID lookup on the QR Scan screen still works. -->
+    <dependency><groupId>com.google.zxing</groupId><artifactId>core</artifactId><version>3.5.3</version></dependency>
+    <dependency><groupId>com.github.sarxos</groupId><artifactId>webcam-capture</artifactId><version>0.3.12</version></dependency>
+  </dependencies>
+</project>

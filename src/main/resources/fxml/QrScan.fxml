@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile QR Scanner & Transaction Confirmation -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="equiply.controller.QrScanController"
+      spacing="10" styleClass="mobile-page">
+
+    <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <!-- TAB 1: Mobile Camera Scan + Manual Lookup -->
+        <Tab fx:id="scanTab" text="1. Scan / Lookup">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+                <VBox spacing="14" style="-fx-padding: 12 2 14 2;">
+
+                    <VBox styleClass="mobile-card" spacing="10">
+                        <Label text="Camera QR Scanner" styleClass="section-label"/>
+                        <StackPane styleClass="qr-viewport" minHeight="210" prefHeight="210">
+                            <Label text="Tap 'Start Camera' to scan an EQUIPLY QR code"
+                                   style="-fx-text-fill: #94A3B8; -fx-font-size: 12px; -fx-text-alignment: center;" wrapText="true"/>
+                            <ImageView fx:id="cameraView" fitWidth="320" fitHeight="200" preserveRatio="true"/>
+                        </StackPane>
+                        <HBox spacing="8">
+                            <Button text="Start Camera" styleClass="accent-button" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                    onAction="#handleStartCamera"/>
+                            <Button text="Stop" styleClass="secondary-button" onAction="#handleStopCamera"/>
+                        </HBox>
+                        <Label fx:id="cameraStatusLabel" text="Camera idle." styleClass="helper-label" wrapText="true"/>
+                    </VBox>
+
+                    <VBox styleClass="mobile-card" spacing="10">
+                        <Label text="Manual Equipment ID Lookup" styleClass="section-label"/>
+                        <Label text="Enter a Catalog ID (EQ001), Unit Asset ID (EQ004-01), or full QR text (EQUIPLY:EQ004-01). Nothing executes until you tap APPROVE."
+                               styleClass="helper-label" wrapText="true"/>
+                        <TextField fx:id="manualField" promptText="EQ001, EQ004-01, or EQUIPLY:EQ004-01" onAction="#handleLookup"/>
+                        <Button text="Look Up Equipment" styleClass="primary-button, pill-button" maxWidth="Infinity"
+                                onAction="#handleLookup"/>
+                        <Label fx:id="scanMessageLabel" styleClass="error-label" wrapText="true"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <!-- TAB 2: Dedicated Mobile Transaction Confirmation -->
+        <Tab fx:id="confirmTab" text="2. Confirm" disable="true">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+                <VBox spacing="12" style="-fx-padding: 12 2 14 2;">
+
+                    <HBox fx:id="confirmBanner" styleClass="banner-checkout" spacing="10" alignment="CENTER_LEFT">
+                        <Label fx:id="typeBadge" text="CHECKOUT" styleClass="badge, badge-info"/>
+                        <Label fx:id="typeLabel" text="CHECKOUT" wrapText="true"
+                               style="-fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: #0F172A;" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+
+                    <VBox styleClass="mobile-card" spacing="10">
+                        <VBox spacing="4">
+                            <Label text="Transaction Type" styleClass="field-label"/>
+                            <ComboBox fx:id="typeCombo" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="4">
+                            <Label fx:id="candidateLabel" text="Reservation / Loan" styleClass="field-label"/>
+                            <ComboBox fx:id="candidateCombo" maxWidth="Infinity"/>
+                        </VBox>
+                        <HBox fx:id="conditionBox" visible="false" managed="false">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Returned Condition *" styleClass="field-label"/>
+                                <ComboBox fx:id="conditionCombo" maxWidth="Infinity"/>
+                            </VBox>
+                        </HBox>
+                        <VBox spacing="4">
+                            <Label text="Transaction Summary" styleClass="field-label"/>
+                            <TextArea fx:id="detailsArea" editable="false" wrapText="true"
+                                      styleClass="detail-textarea" prefRowCount="9"/>
+                        </VBox>
+                        <Label fx:id="confirmMessageLabel" styleClass="error-label" wrapText="true"/>
+
+                        <Button fx:id="approveButton" text="APPROVE" styleClass="success-button, pill-button"
+                                maxWidth="Infinity" onAction="#handleApprove"/>
+                        <Button fx:id="cancelButton" text="CANCEL" styleClass="danger-outline-button, pill-button"
+                                maxWidth="Infinity" onAction="#handleCancel"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+    </TabPane>
+</VBox>

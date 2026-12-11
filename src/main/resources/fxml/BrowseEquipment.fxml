@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Equipment Catalog (Card Feed) -->
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="equiply.controller.BrowseEquipmentController"
+      spacing="12" styleClass="mobile-page">
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="filterField" promptText="Search equipment or category..." HBox.hgrow="ALWAYS"/>
+        <Button text="Filters" styleClass="secondary-button" minWidth="-Infinity" onAction="#handleOpenSearch"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT">
+        <Label fx:id="countLabel" text="0 items" styleClass="helper-label"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Tap any card for details" styleClass="helper-label"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" styleClass="mobile-scroll">
+        <VBox fx:id="cardsBox" spacing="10" style="-fx-padding: 2 2 10 2;"/>
+    </ScrollPane>
+</VBox>

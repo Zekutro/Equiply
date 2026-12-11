@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Mobile Equipment QR Codes Generator & Preview -->
+<ScrollPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="equiply.controller.QrCodesController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="mobile-scroll">
+    <VBox spacing="14" styleClass="mobile-page">
+
+        <VBox styleClass="mobile-card" spacing="10">
+            <Label text="Select Equipment (Catalog ID)" styleClass="section-label"/>
+            <ComboBox fx:id="equipmentCombo" maxWidth="Infinity" promptText="Choose equipment item..."/>
+            <Label text="Target QR (Catalog or Individual Unit Asset)" styleClass="field-label"/>
+            <ComboBox fx:id="unitCombo" maxWidth="Infinity" promptText="Catalog QR or Unit Asset ID..."/>
+        </VBox>
+
+        <VBox styleClass="mobile-card" spacing="12" alignment="CENTER">
+            <Label text="QR Label Preview" styleClass="section-label" maxWidth="Infinity"/>
+            <VBox styleClass="qr-preview-box" minHeight="230" spacing="10" maxWidth="Infinity">
+                <ImageView fx:id="qrView" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                <Label fx:id="qrLabel" text="Select an equipment item to preview its QR code."
+                       styleClass="helper-label" wrapText="true" style="-fx-text-alignment: center;"/>
+            </VBox>
+
+            <Label fx:id="messageLabel" styleClass="success-label" wrapText="true" maxWidth="Infinity"/>
+
+            <Button text="Generate / Refresh QR" styleClass="primary-button, pill-button" maxWidth="Infinity"
+                    onAction="#handleGenerate"/>
+            <Button text="Save as PNG Image" styleClass="accent-button, pill-button" maxWidth="Infinity"
+                    onAction="#handleSave"/>
+            <Button text="Print QR Label" styleClass="secondary-button, pill-button" maxWidth="Infinity"
+                    onAction="#handlePrint"/>
+        </VBox>
+    </VBox>
+</ScrollPane>
